@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["dockerfile"],
+  "packageRules": [
+    {
+      "matchManagers": ["dockerfile"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["sonatype/nexus3"],
+      "versioning": "docker",
+      "allowedVersions": "/^3\\.[0-9]+\\.[0-9]+$/",
+      "pinDigests": false,
+      "automerge": false
+    }
+  ]
+}
