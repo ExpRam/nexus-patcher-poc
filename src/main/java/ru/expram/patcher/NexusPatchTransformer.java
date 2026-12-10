@@ -48,7 +48,7 @@ public class NexusPatchTransformer implements ClassFileTransformer {
 
     private byte[] process(String className, ClassLoader loader, byte[] classfileBuffer) {
         if(patches.containsKey(className)) {
-            System.out.printf("Found patch for %s%n", className);
+            System.out.printf("[*] Found patch for %s%n", className);
             Patch patch = patches.get(className);
             ClassPool classPool = new ClassPool(true);
 
@@ -63,10 +63,10 @@ public class NexusPatchTransformer implements ClassFileTransformer {
                 );
 
                 byte[] result = patch.process(loader, classfileBuffer, classPool, ctClass);
-                System.out.printf("%s patched.%n", className);
+                System.out.printf("[+] %s patched.%n", className);
                 return result;
             } catch (Exception e) {
-                System.out.printf("Patch for %s failed%n", className);
+                System.out.printf("[-] Patch for %s failed%n", className);
                 e.printStackTrace();
             } finally {
                 if (ctClass != null) {

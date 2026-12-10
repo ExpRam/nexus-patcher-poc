@@ -12,6 +12,13 @@ repositories {
 
 dependencies {
     implementation("org.javassist:javassist:3.33.0-GA")
+
+    testImplementation("org.reflections:reflections:0.10.2")
+    testImplementation("org.testcontainers:testcontainers:2.0.5")
+    testImplementation("org.testcontainers:testcontainers-junit-jupiter:2.0.5")
+    testImplementation(platform("org.junit:junit-bom:5.10.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.jar {
@@ -22,4 +29,8 @@ tasks.jar {
             "Can-Retransform-Classes" to "true"
         )
     }
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

@@ -3,13 +3,14 @@ package ru.expram.patcher.patches;
 import javassist.*;
 import ru.expram.patcher.Patch;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
 public class TrialLicenseManager implements Patch {
 
-    private static final int EXPIRATION_YEAR = 3000;
+    private static final int EXPIRATION_YEAR = LocalDate.now().getYear() + 1000;
 
     private static final String REPLACE_LICENSE_METHOD_1 = "installLicense";
     private static final String REPLACE_LICENSE_METHOD_2 = "verifyLicense";
