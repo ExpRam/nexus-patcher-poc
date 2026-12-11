@@ -2,8 +2,11 @@ package ru.expram.patcher;
 
 import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.containers.ComposeContainer;
 import org.testcontainers.containers.ContainerState;
+import org.testcontainers.containers.output.Slf4jLogConsumer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -21,6 +24,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @Testcontainers
 public class NexusContainerTest {
 
+    private static final Logger log =
+            LoggerFactory.getLogger(NexusContainerTest.class);
+
     private static final String SERVICE = "nexus-1";
     private static final int PORT = 8081;
     private static final String STATUS_PATH = "/service/rest/v1/status";
@@ -30,6 +36,8 @@ public class NexusContainerTest {
             new ComposeContainer(
                     new File("src/test/resources/docker-compose.yaml"))
                     .withBuild(true)
+                    .withLogConsumer(SERVICE,
+                            new Slf4jLogConsumer(log).withPrefix("NEXUS"))
                     .withExposedService(SERVICE, PORT,
                             Wait.forHttp(STATUS_PATH)
                                     .forStatusCode(200)
