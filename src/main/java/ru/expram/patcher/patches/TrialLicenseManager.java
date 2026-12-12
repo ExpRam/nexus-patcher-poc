@@ -39,7 +39,7 @@ public class TrialLicenseManager implements Patch {
         key.setEvaluation(true);
 
         FeatureSet fSet = new FeatureSet();
-        fSet.addFeature((Feature)new NexusProfessionalFeature());
+        fSet.addFeature((Feature)new NexusEnterpriseFeature());
         fSet.addFeature((Feature)new NexusClmFeature());
         fSet.addFeature((Feature)new NexusFirewallFeature());
         fSet.addFeature((Feature)new TelemetryOptOutFeature());
