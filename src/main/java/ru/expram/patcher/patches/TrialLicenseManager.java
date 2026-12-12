@@ -56,7 +56,6 @@ public class TrialLicenseManager implements Patch {
         BeanFactory factory = (BeanFactory)
                 ((Reference) factories.values().iterator().next()).get();
         fSet.addFeature((Feature) factory.getBean(NexusEnterpriseFeature.class));
-        field.setAccessible(false);
         fSet.addFeature((Feature)new NexusClmFeature());
         fSet.addFeature((Feature)new NexusFirewallFeature());
         fSet.addFeature((Feature)new TelemetryOptOutFeature());
