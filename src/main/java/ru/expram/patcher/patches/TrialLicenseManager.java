@@ -23,6 +23,10 @@ public class TrialLicenseManager implements Patch {
             "com.sonatype.nexus.bootstrap.entrypoint.analytics.telemetry",
             "org.sonatype.licensing.feature",
             "org.sonatype.licensing",
+            "org.springframework.beans.factory",
+            "org.springframework.beans.factory.support",
+            "java.lang.reflect",
+            "java.lang.ref",
             "java.util"
     };
 
@@ -39,7 +43,20 @@ public class TrialLicenseManager implements Patch {
         key.setEvaluation(true);
 
         FeatureSet fSet = new FeatureSet();
-        fSet.addFeature((Feature)new NexusEnterpriseFeature());
+        Field field = DefaultListableBeanFactory.class
+                .getDeclaredField("serializableFactories");
+        Map factories;
+        field.setAccessible(true);
+        try {
+            factories = (Map) field.get(null);
+        } finally {
+            field.setAccessible(false);
+        }
+    
+        BeanFactory factory = (BeanFactory)
+                ((Reference) factories.values().iterator().next()).get();
+        fSet.addFeature((Feature) factory.getBean(NexusEnterpriseFeature.class));
+        field.setAccessible(false);
         fSet.addFeature((Feature)new NexusClmFeature());
         fSet.addFeature((Feature)new NexusFirewallFeature());
         fSet.addFeature((Feature)new TelemetryOptOutFeature());
