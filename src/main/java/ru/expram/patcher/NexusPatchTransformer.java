@@ -27,7 +27,14 @@ public class NexusPatchTransformer implements ClassFileTransformer {
     private static final String EULA_SERVICE_CLASS =
             "com.sonatype.nexus.plugins.healthcheck.service.impl.EulaServiceImpl";
 
-    private final Map<String, Patch> patches = new HashMap<>();
+    private static final Map<String, Patch> PATCHES = Map.of(
+            TRIAL_LICENSE_MANAGER_CLASS, new TrialLicenseManager(),
+            OUTREACH_CLASS, new OutreachCapabilityBooter(),
+            USER_AGENT_CLASS, new UserAgentGenerator(),
+            NEXUS_LICENSE_MANAGER_CLASS, new NexusLicenseManager(),
+            LICENSE_SERVICE_CLASS, new LicenseService(),
+            EULA_SERVICE_CLASS, new HealthCheckEula()
+    );
 
     @Override
     public byte[] transform(ClassLoader loader, String className, Class<?> classBeingRedefined, ProtectionDomain protectionDomain, byte[] classfileBuffer) throws IllegalClassFormatException {
@@ -35,15 +42,7 @@ public class NexusPatchTransformer implements ClassFileTransformer {
             return null;
         }
 
-        String transformedClassName = className.replace("/", ".");
-        patches.put(TRIAL_LICENSE_MANAGER_CLASS, new TrialLicenseManager());
-        patches.put(OUTREACH_CLASS, new OutreachCapabilityBooter());
-        patches.put(USER_AGENT_CLASS, new UserAgentGenerator());
-        patches.put(NEXUS_LICENSE_MANAGER_CLASS, new NexusLicenseManager());
-        patches.put(LICENSE_SERVICE_CLASS, new LicenseService());
-        patches.put(EULA_SERVICE_CLASS, new HealthCheckEula());
-
-        return process(transformedClassName, loader, classfileBuffer);
+        return process(className.replace("/", "."), loader, classfileBuffer);
     }
 
     private byte[] process(String className, ClassLoader loader, byte[] classfileBuffer) {
