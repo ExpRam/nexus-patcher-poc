@@ -3,7 +3,7 @@ package ru.expram.patcher;
 import javassist.ClassPool;
 import javassist.CtClass;
 import javassist.LoaderClassPath;
-import ru.expram.patcher.PATCHES.*;
+import ru.expram.patcher.patches.*;
 
 import java.io.ByteArrayInputStream;
 import java.lang.instrument.ClassFileTransformer;
