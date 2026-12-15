@@ -3,7 +3,7 @@ package ru.expram.patcher;
 import javassist.ClassPool;
 import javassist.CtClass;
 import javassist.LoaderClassPath;
-import ru.expram.patcher.patches.*;
+import ru.expram.patcher.PATCHES.*;
 
 import java.io.ByteArrayInputStream;
 import java.lang.instrument.ClassFileTransformer;
@@ -46,9 +46,9 @@ public class NexusPatchTransformer implements ClassFileTransformer {
     }
 
     private byte[] process(String className, ClassLoader loader, byte[] classfileBuffer) {
-        if(patches.containsKey(className)) {
+        if(PATCHES.containsKey(className)) {
             System.out.printf("[*] Found patch for %s%n", className);
-            Patch patch = patches.get(className);
+            Patch patch = PATCHES.get(className);
             ClassPool classPool = new ClassPool(true);
 
             if (loader != null) {
